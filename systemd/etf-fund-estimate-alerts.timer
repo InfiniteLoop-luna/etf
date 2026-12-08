@@ -1,0 +1,12 @@
+[Unit]
+Description=Check fund estimate alerts every minute during Shanghai market hours
+
+[Timer]
+# UTC 01:00-07:59 = Shanghai 09:00-15:59; the script filters sessions precisely.
+OnCalendar=Mon..Fri *-*-* 01..07:*:00 UTC
+AccuracySec=1s
+Persistent=false
+Unit=etf-fund-estimate-alerts.service
+
+[Install]
+WantedBy=timers.target

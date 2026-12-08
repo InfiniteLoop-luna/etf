@@ -1,0 +1,14 @@
+[Unit]
+Description=Notify fund watchlist estimate drops through OpenClaw
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/etf-app
+Environment=TZ=Asia/Shanghai
+Environment=PYTHONPATH=/opt/etf-app
+EnvironmentFile=-/opt/etf-app/.env
+ExecStart=/opt/etf-app/.venv/bin/python /opt/etf-app/scripts/monitor_fund_estimate_alerts.py
+UMask=0077

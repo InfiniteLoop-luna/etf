@@ -14,6 +14,8 @@ This directory contains repo-managed systemd/runtime assets for the ETF VPS.
 - `etf-stock-business-daily.sh`
 - `etf-fund-estimate-snapshot.service`
 - `etf-fund-estimate-snapshot.timer`
+- `etf-fund-estimate-alerts.service`
+- `etf-fund-estimate-alerts.timer`
 - `etf-morning-report.service`
 - `etf-morning-report.timer`
 
@@ -66,6 +68,12 @@ systemctl daemon-reload
 systemctl enable --now etf-stock-business-daily.timer
 systemctl list-timers etf-stock-business-daily.timer --no-pager
 ```
+
+## Fund watchlist estimate drop notifications
+
+Fund estimate drop notifications use a separate minute timer,
+`etf-fund-estimate-alerts.timer`, and the ignored local configuration
+`config.openclaw.yaml`. See the [OpenClaw configuration and deployment guide](../docs/openclaw-fund-estimate-alerts.md).
 
 ## Fund watchlist 15:00 estimate snapshots
 

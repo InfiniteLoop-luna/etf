@@ -47,6 +47,10 @@ logs/
 .env
 config.yaml
 config.yaml.local
+/config.openclaw*.yaml
+/config.openclaw*.yml
+/config.openclaw*.yaml.*
+/config.openclaw*.yml.*
 
 # OS
 .DS_Store
@@ -110,6 +114,7 @@ wealthspark-*.html
 /data/etf_share_cache.meta.json
 /data/etf_share_cache.pkl.gz
 /data/morning_reports/
+/data/fund_alerts/
 
 .streamlit/secrets.toml
 .streamlit/secrets.toml
